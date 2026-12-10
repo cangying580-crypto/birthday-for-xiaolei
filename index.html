@@ -57,7 +57,7 @@ button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.
 <script>
 const $=id=>document.getElementById(id);let answers={q1:null,q2:null},score=0,current=0;const sections=['welcome','quiz','captcha','result','gifts','final'];
 function show(id){sections.forEach(s=>$(s).classList.toggle('hidden',s!==id));}
-$('startBtn').onclick=()=>show('quiz');
+$('startBtn').onclick=()=>{current=0;renderQuestion();show('quiz')};
 $('unlockBtn').onclick=unlock;$('passwordInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 function unlock(){if($('passwordInput').value==='1226'){$('passwordModal').classList.add('hidden')}else{$('passwordError').textContent='密码不正确，再试一次吧。';$('passwordInput').value='';$('passwordInput').focus()}}
 const questions=[{label:'LEVEL 01 · MEMORY',title:'我们第一次去旅游的城市是哪里？',desc:'选出你记忆中的那个城市。',opts:['南京','上饶','杭州','绍兴'],correct:0},{label:'LEVEL 02 · THE FINAL QUESTION',title:'龚汉斯帅不帅？',desc:'请认真思考，再做出你的选择。',opts:['帅','不帅（选这个他就不开心了）'],correct:0}];
